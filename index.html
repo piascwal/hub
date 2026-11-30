@@ -4,32 +4,64 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hub — Mes projets</title>
+<meta name="theme-color" content="#07090f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <meta name="description" content="Hub regroupant les liens vers les pages déployées de mes projets.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="page-header">
-  <h1>🗂️ Mon Hub de projets</h1>
-  <p class="subtitle">Tous mes projets déployés, réunis au même endroit.</p>
+<div class="backdrop" aria-hidden="true"></div>
+
+<nav class="topbar">
+  <a class="brand" href="#/" aria-label="Accueil du hub">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">PIASCWAL<span class="brand-sep">//</span>HUB</span>
+  </a>
+  <a class="topbar-link" href="https://github.com/piascwal" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    <span>GitHub</span>
+  </a>
+</nav>
+
+<header class="hero">
+  <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Jeux · outils · expériences</p>
+  <h1 class="hero-title">Choisis ta <span class="hero-accent">partie</span></h1>
+  <p class="hero-sub">Tous mes projets déployés, réunis au même endroit. Lance un jeu, ouvre un outil, fouille le labo.</p>
+  <dl class="stats" id="stats"></dl>
 </header>
 
 <main>
   <div class="search-bar">
-    <span class="search-icon" aria-hidden="true">🔍</span>
-    <input type="search" id="q" placeholder="Rechercher un projet…" autocomplete="off"
+    <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input type="search" id="q" placeholder="Rechercher un jeu, un outil…" autocomplete="off"
            aria-label="Rechercher un projet">
+    <kbd class="search-kbd" id="kbd" aria-hidden="true">/</kbd>
     <button type="button" id="clear" hidden aria-label="Effacer la recherche">✕</button>
   </div>
 
   <div class="tags" id="tags"></div>
 
-  <section id="browse">
-    <h2 class="section-title">Catégories</h2>
-    <p class="section-note">Un projet peut appartenir à plusieurs d'entre elles.</p>
-    <div class="grid" id="cats"></div>
-  </section>
+  <div id="browse">
+    <section class="block">
+      <div class="block-head">
+        <h2 class="section-title"><span class="section-index">01</span>Nouveautés</h2>
+        <p class="section-note">Les derniers arrivés dans le hub.</p>
+      </div>
+      <div class="grid grid-featured" id="new"></div>
+    </section>
 
-  <section id="results" hidden>
+    <section class="block">
+      <div class="block-head">
+        <h2 class="section-title"><span class="section-index">02</span>Catégories</h2>
+        <p class="section-note">Un projet peut appartenir à plusieurs d'entre elles.</p>
+      </div>
+      <div class="grid grid-cats" id="cats"></div>
+    </section>
+  </div>
+
+  <section id="results" class="block" hidden>
     <p class="result-count" id="count"></p>
     <div class="grid" id="list"></div>
     <p class="empty" id="empty" hidden>Aucun projet ne correspond.</p>
@@ -128,7 +160,7 @@
     // en TypeScript et avec ses tests. Le prototype d'origine reste jouable,
     // gelé, à poc/hockey-arcade.html.
     { nom: 'Face-Off', icone: '🏒', url: 'https://piascwal.github.io/face-off/',
-      tags: ['jeu'],
+      tags: ['jeu', 'sport'],
       mots: 'hockey glace palet crosse arcade sport pixel art rétro téléphone paysage ordinateur cpu gardien but',
       desc: "Hockey arcade en pixel art, vous contre l'ordinateur : joystick à gauche, tir chargé et mises en échec à droite, trois niveaux et prolongation en but en or. À jouer en paysage sur téléphone." },
 
@@ -136,7 +168,7 @@
     // en TypeScript et avec ses tests. Le prototype d'origine reste jouable,
     // gelé, à /bandeja/reference/poc-2026-10.html.
     { nom: 'Bandeja', icone: '🎾', url: 'https://piascwal.github.io/bandeja/',
-      tags: ['jeu'],
+      tags: ['jeu', 'sport'],
       mots: 'padel paddle tennis raquette pala vitre plexiglas grillage double arcade sport pixel art rétro téléphone paysage ordinateur cpu smash víbora vibora lob coupé service',
       desc: "Padel arcade en pixel art, vu de côté comme Face-Off : en double avec un partenaire CPU contre deux CPU. Frappe, lobe, coupé, smash, víbora, bandeja, jeu contre les vitres et service à la jauge. À jouer en paysage sur téléphone." },
 
@@ -159,18 +191,52 @@
       tags: ['jeu', 'musique'],
       mots: 'broforce plateforme tir destruction rock groupe guitare batterie basse chant kiwi yéti dj techno autotune multijoueur coop amis wifi pixel art téléphone paysage',
       desc: "Plateforme et tir où tout se détruit, à la Broforce : les DKK, groupe de rock du collège, se reforment pour débrancher DJ Boucle. Cinq héros, armes à ramasser, yétis fans de techno minimale, et jusqu'à 4 joueurs. À jouer en paysage sur téléphone." },
+
+    // Les quatre suivants vivent chacun dans leur repo (TypeScript, tests),
+    // et partagent leurs personnages via la banque de sprites (piascwal/sprite-bank).
+    // « nouveau » les met en avant dans la section Nouveautés de l'accueil.
+    { nom: 'Fighting Friends', icone: '🥊', url: 'https://piascwal.github.io/fighting-friends/', nouveau: true,
+      tags: ['jeu'],
+      mots: 'combat baston versus vs arcade 2d coups spéciaux combos super jauge joystick boutons multijoueur deux joueurs wifi amis pixel art téléphone ordinateur',
+      desc: "Jeu de combat d'arcade 2D, sur téléphone ou ordinateur : joystick et quatre boutons, spéciaux en quart de cercle, combos, super à la jauge, mode arcade et duel à deux sur le même Wi-Fi." },
+
+    { nom: 'Friend Toss', icone: '💥', url: 'https://piascwal.github.io/friend-toss/', nouveau: true,
+      tags: ['jeu'],
+      mots: 'canon lancer catapulte physique structures destruction relous pouvoirs amis cages étoiles niveaux mondes boss pixel art téléphone paysage',
+      desc: "Jeu de lancer en pixel art : un canon envoie tes potes sur les structures où se cachent les relous. Chaque ami a son pouvoir à déclencher en vol, et ceux qu'on libère des cages rejoignent la bande." },
+
+    { nom: 'Foot Friends', icone: '⚽', url: 'https://piascwal.github.io/foot-friends/', nouveau: true,
+      tags: ['jeu', 'sport'],
+      mots: 'football foot soccer ballon but tête volée un contre un 1v1 cpu multijoueur deux joueurs wifi amis pixel art téléphone fighting friends',
+      desc: "Foot en un contre un avec les personnages de Fighting Friends : tête, volée, coup de poing qui sonne l'adversaire. Contre l'ordinateur ou à deux en Wi-Fi, matchs de 90 secondes et but en or." },
+
+    { nom: 'Ardoise Hockey', icone: '📋', url: 'https://piascwal.github.io/hockey-strat/', nouveau: true,
+      tags: ['jeu', 'sport', 'enfants'],
+      mots: 'hockey stratégie tactique ardoise coach entraîneur u9 u11 ffhg quiz palet glace dribble feinte passe avant-match pédagogie',
+      desc: "Ardoise tactique pour coacher les U9 / U11 : on place les joueurs, on dessine les déplacements étape par étape et on rejoue la stratégie comme une vidéo. Avec quiz visuels, actions à jouer et fiche d'avant-match." },
   ];
 
   // Les catégories mises en avant sur l'accueil. Les autres tags restent
   // accessibles par la barre de tags et la recherche.
   const CATEGORIES = [
-    { tag: 'musique',    icone: '🎵',  note: 'Instruments et outils sonores.' },
     { tag: 'jeu',        icone: '🎮',  nom: 'Jeux', note: 'À jouer directement dans le navigateur.' },
+    { tag: 'sport',      icone: '🏆',  note: 'Hockey, padel, foot : sur la glace ou le terrain.' },
+    { tag: 'musique',    icone: '🎵',  note: 'Instruments et outils sonores.' },
     { tag: 'simulateur', icone: '🎛️', nom: 'Simulateurs', note: 'Reproduire un système pour le comprendre.' },
     { tag: 'véhicule',   icone: '🚗',  note: 'À emmener dans la voiture.' },
     { tag: 'outil',      icone: '🧰',  nom: 'Outils', note: 'Des choses utiles au quotidien.' },
     { tag: 'poc',        icone: '🧪',  nom: 'Labo', note: 'Expérimentations hébergées dans ce repo.' },
   ];
+
+  // Une couleur d'accent par tag, du plus précis au plus général : une card
+  // prend celle du premier tag de cette liste qu'elle porte (Foot Friends est
+  // vert « sport » plutôt que violet « jeu »).
+  const COULEURS = {
+    poc: '#facc15', sport: '#34d399', musique: '#f472b6', véhicule: '#fbbf24',
+    simulateur: '#38bdf8', enfants: '#fb923c', outil: '#2dd4bf', jeu: '#a78bfa',
+  };
+  const ACCENT = '#22d3ee';
+  const couleur = (tags) => COULEURS[Object.keys(COULEURS).find((t) => tags.includes(t))] || ACCENT;
 
   /* ------------------------------------------------------------ état ----- */
 
@@ -207,24 +273,34 @@
     const externe = p.url.startsWith('http');
     const lien = externe
       ? p.url.replace(/^https:\/\//, '').replace(/\/$/, '')
-      : 'Ouvrir';
+      : p.url;
     const cible = externe ? ' target="_blank" rel="noopener noreferrer"' : '';
-    const badge = p.tags.includes('poc') ? ' <span class="badge">POC</span>' : '';
+    const badges = (p.nouveau ? '<span class="badge badge-new">New</span>' : '')
+      + (p.tags.includes('poc') ? '<span class="badge">POC</span>' : '');
+    const action = p.tags.includes('jeu') ? 'Jouer' : 'Ouvrir';
     const tags = p.tags.map((t) =>
       `<button type="button" class="tag tag-sm${actifs.has(t) ? ' on' : ''}" data-tag="${echap(t)}">${echap(t)}</button>`
     ).join('');
 
-    return `<div class="card">
-      <div class="card-icon">${p.icone}</div>
-      <h3 class="card-title"><a href="${echap(p.url)}"${cible}>${echap(p.nom)}</a>${badge}</h3>
+    return `<article class="card" style="--c:${couleur(p.tags)}">
+      <div class="card-top">
+        <div class="card-icon" aria-hidden="true">${p.icone}</div>
+        ${badges ? `<div class="badges">${badges}</div>` : ''}
+      </div>
+      <h3 class="card-title"><a href="${echap(p.url)}"${cible}>${echap(p.nom)}</a></h3>
       <p class="card-desc">${echap(p.desc)}</p>
       <div class="card-tags">${tags}</div>
-      <span class="card-link">${echap(lien)} →</span>
-    </div>`;
+      <div class="card-foot">
+        <span class="card-url">${echap(lien)}</span>
+        <span class="card-cta">${action}<span aria-hidden="true"> ▸</span></span>
+      </div>
+    </article>`;
   }
 
   const elTags = document.getElementById('tags');
   const elCats = document.getElementById('cats');
+  const elNew = document.getElementById('new');
+  const elStats = document.getElementById('stats');
   const elListe = document.getElementById('list');
   const elCount = document.getElementById('count');
   const elVide = document.getElementById('empty');
@@ -248,13 +324,28 @@
     elCats.innerHTML = CATEGORIES.map((c) => {
       const n = compte(c.tag);
       const nom = c.nom || (c.tag.charAt(0).toUpperCase() + c.tag.slice(1));
-      return `<button type="button" class="card cat-card" data-tag="${echap(c.tag)}">
-        <div class="card-icon">${c.icone}</div>
+      return `<button type="button" class="card cat-card" data-tag="${echap(c.tag)}" style="--c:${couleur([c.tag])}">
+        <div class="card-top">
+          <div class="card-icon" aria-hidden="true">${c.icone}</div>
+          <span class="cat-count"><b>${String(n).padStart(2, '0')}</b>projet${n > 1 ? 's' : ''}</span>
+        </div>
         <h3 class="card-title">${echap(nom)}</h3>
         <p class="card-desc">${echap(c.note)}</p>
-        <span class="card-link">${n} projet${n > 1 ? 's' : ''} →</span>
+        <span class="card-cta">Explorer<span aria-hidden="true"> ▸</span></span>
       </button>`;
     }).join('');
+  }
+
+  function rendreAccueil() {
+    elNew.innerHTML = PROJETS.filter((p) => p.nouveau).map(carte).join('');
+    const stats = [
+      [PROJETS.length, 'projets'],
+      [compte('jeu'), 'jeux'],
+      [compte('outil'), 'outils'],
+      [compte('poc'), 'au labo'],
+    ];
+    elStats.innerHTML = stats.map(([n, l]) =>
+      `<div class="stat"><dt>${l}</dt><dd>${String(n).padStart(2, '0')}</dd></div>`).join('');
   }
 
   function rendre() {
@@ -293,21 +384,36 @@
   document.addEventListener('click', (e) => {
     const tag = e.target.closest('[data-tag]');
     if (tag) { bascule(tag.dataset.tag); return; }
-    if (e.target.id === 'reset') {
+    // « Tout effacer » et le logo ramènent tous deux à l'accueil
+    if (e.target.id === 'reset' || e.target.closest('.brand')) {
+      e.preventDefault();
       actifs.clear(); requete = ''; champ.value = '';
       boutonClear.hidden = true;
+      document.getElementById('kbd').hidden = false;
       majHash(); rendre();
+    }
+  });
+
+  // « / » place le curseur dans la recherche, Échap la vide
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== champ && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      champ.focus();
+    } else if (e.key === 'Escape' && document.activeElement === champ && champ.value) {
+      boutonClear.click();
     }
   });
 
   champ.addEventListener('input', () => {
     requete = champ.value;
     boutonClear.hidden = requete === '';
+    document.getElementById('kbd').hidden = requete !== '';
     rendre();
   });
 
   boutonClear.addEventListener('click', () => {
     requete = ''; champ.value = ''; boutonClear.hidden = true;
+    document.getElementById('kbd').hidden = false;
     champ.focus();
     rendre();
   });
@@ -334,6 +440,7 @@
   window.addEventListener('hashchange', lireHash);
 
   rendreCats();
+  rendreAccueil();
   lireHash();
 })();
 </script>

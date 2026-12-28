@@ -121,6 +121,11 @@ export const PROJETS = [
   // Les quatre suivants vivent chacun dans leur repo (TypeScript, tests),
   // et partagent leurs personnages via la banque de sprites (piascwal/sprite-bank).
   // « nouveau » les met en avant dans la section Nouveautés de l'accueil.
+  { nom: 'Tower Defense Friends', url: 'https://piascwal.github.io/twr-dfs-friend/', nouveau: true,
+    tags: ['jeu'],
+    mots: 'tower defense td moba stratégie héros citadelle tours vagues dragon base bâtiments isométrique arène solo ia wifi multijoueur hors ligne amis',
+    desc: "Bataille de héros entre tower defense et MOBA : mène ton héros, fais grandir ta citadelle, chasse le dragon et envoie tes gardes sur trois avenues. La dernière citadelle debout gagne, en solo contre l'IA ou entre amis en Wi-Fi." },
+
   { nom: 'Fighting Friends', url: 'https://piascwal.github.io/fighting-friends/', nouveau: true,
     tags: ['jeu'],
     mots: 'combat baston versus vs arcade 2d coups spéciaux combos super jauge joystick boutons multijoueur deux joueurs wifi amis pixel art téléphone ordinateur',
@@ -250,6 +255,14 @@ export const FICHES = {
     commandes: 'Clavier, manette, tactile',
     appareils: 'Ordinateur, téléphone en paysage',
     couleur: '#e11d48',
+    logo: true,
+  },
+  'Tower Defense Friends': {
+    cadre: '45%',
+    joueurs: '1 à 4 · IA ou Wi-Fi',
+    commandes: 'Tactile, souris et clavier',
+    appareils: 'Ordinateur, téléphone en paysage',
+    couleur: '#d9a441',
     logo: true,
   },
   'Fighting Friends': {

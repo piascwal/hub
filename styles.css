@@ -405,7 +405,7 @@ video.lance { opacity: 1; }
 /* ------------------------------------------- téléphones et tablettes debout */
 
 /* plus la place pour les miniatures à côté des boutons : de simples traits les remplacent */
-@media (max-width: 80rem) {
+@media (max-width: 88rem) {
   .une-choix { right: var(--marge); bottom: 21%; gap: 0; }
   .une-choix button { width: auto; flex: 0 1 2.6rem; min-width: 1.6rem; height: 1.6rem; aspect-ratio: auto; opacity: 1; border-radius: 0; }
   .une-choix button[aria-current] { transform: none; }

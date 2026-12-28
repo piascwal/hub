@@ -1,0 +1,3 @@
+Bricolage Grotesque : Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+Dela Gothic One : Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)
+Les deux polices sont sous licence SIL Open Font License 1.1 (https://openfontlicense.org).

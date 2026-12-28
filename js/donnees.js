@@ -24,8 +24,8 @@ export const PROJETS = [
 
   { nom: 'Ya', url: 'https://piascwal.github.io/ya/',
     tags: ['jeu'],
-    mots: 'soirée société amis table téléphone manches',
-    desc: "Jeu de société numérique à faire tourner autour de la table : un seul téléphone, des gestes à enchaîner et six manches à gagner." },
+    mots: 'soirée société amis table téléphone manches wifi bots réflexes',
+    desc: "Jeu de réflexes et de gestes autour d'une table : la balle tourne, joue ton coup à temps et du bon côté, sinon tu sautes. Entre amis en Wi-Fi, à plusieurs sur un seul téléphone, ou seul contre des bots." },
 
   { nom: 'Agile Inferno', url: 'https://piascwal.github.io/agile-inferno/',
     tags: ['jeu', 'simulateur'],
@@ -195,10 +195,11 @@ export const FICHES = {
     couleur: '#818cf8',
   },
   'Ya': {
-    joueurs: '3 à 8 · un seul téléphone',
-    commandes: 'Tactile',
-    appareils: 'Téléphone posé sur la table',
-    couleur: '#fb7185',
+    joueurs: '1 à 20 · Wi-Fi ou bots',
+    commandes: 'Tactile, clavier',
+    appareils: 'Téléphone, tablette, ordinateur',
+    couleur: '#fdc91a',
+    logo: true,
   },
   'Agile Inferno': {
     joueurs: '1 joueur',

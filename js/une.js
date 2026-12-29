@@ -1,8 +1,11 @@
 /* À la une : les nouveautés en grand, chacune avec sa séquence de jeu. On passe à la suivante quand elle se termine. */
-import { nouveautes } from './catalogue.js';
+import { nouveautes as toutes } from './catalogue.js';
 import { arreteClip, clipsPermis, lanceClip } from './clip.js';
 import { boutonJouer, boutonListe, echap, infos, titre } from './gabarits.js';
 import { INFOS } from './icones.js';
+
+/** Au-delà, les miniatures n'ont plus la place de tenir à côté des boutons. */
+const nouveautes = toutes.slice(0, 8);
 
 const el = document.getElementById('une');
 let rang = 0;

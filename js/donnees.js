@@ -27,11 +27,6 @@ export const PROJETS = [
     mots: 'soirée société amis table téléphone manches wifi bots réflexes',
     desc: "Jeu de réflexes et de gestes autour d'une table : la balle tourne, joue ton coup à temps et du bon côté, sinon tu sautes. Entre amis en Wi-Fi, à plusieurs sur un seul téléphone, ou seul contre des bots." },
 
-  { nom: 'Agile Inferno', url: 'https://piascwal.github.io/agile-inferno/',
-    tags: ['jeu', 'simulateur'],
-    mots: 'travail équipe management scrum développeurs bureau humour',
-    desc: "Simulateur satirique de tech lead : arbitrez des crises d'entreprise absurdes en jonglant entre avancement, dette technique, moral de l'équipe et pression de la direction." },
-
   { nom: 'Multi Fusion', url: 'https://piascwal.github.io/multix/',
     tags: ['jeu', 'enfants'],
     mots: 'multiplication tables maths école calcul mental révisions',
@@ -126,6 +121,11 @@ export const PROJETS = [
     mots: 'tower defense td moba stratégie héros citadelle tours vagues dragon base bâtiments isométrique arène solo ia wifi multijoueur hors ligne amis',
     desc: "Bataille de héros entre tower defense et MOBA : mène ton héros, fais grandir ta citadelle, chasse le dragon et envoie tes gardes sur trois avenues. La dernière citadelle debout gagne, en solo contre l'IA ou entre amis en Wi-Fi." },
 
+  { nom: 'Agile Inferno', url: 'https://piascwal.github.io/agile-inferno/', nouveau: true,
+    tags: ['jeu', 'simulateur'],
+    mots: 'travail équipe management scrum développeurs bureau humour satire enfer ascenseur tech lead décisions chlack mise en prod entreprise',
+    desc: "BigCorp est l'enfer, littéralement. Descends neuf étages en ascenseur : à chacun sa journée de bureau, ses dossiers à trancher contre la montre, sa messagerie qui déborde et sa mise en prod à quitte ou double." },
+
   { nom: 'Fighting Friends', url: 'https://piascwal.github.io/fighting-friends/', nouveau: true,
     tags: ['jeu'],
     mots: 'combat baston versus vs arcade 2d coups spéciaux combos super jauge joystick boutons multijoueur deux joueurs wifi amis pixel art téléphone ordinateur',
@@ -208,9 +208,10 @@ export const FICHES = {
   },
   'Agile Inferno': {
     joueurs: '1 joueur',
-    commandes: 'Souris, tactile',
+    commandes: 'Souris, tactile, clavier',
     appareils: 'Ordinateur, téléphone',
-    couleur: '#f59e0b',
+    couleur: '#ff4a1c',
+    logo: true,
   },
   'Multi Fusion': {
     joueurs: '1 à 2 joueurs',

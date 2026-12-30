@@ -49,8 +49,8 @@ export const PROJETS = [
 
   { nom: 'EV Saving', url: 'https://piascwal.github.io/ev-saving/',
     tags: ['outil', 'véhicule'],
-    mots: 'voiture auto électrique thermique essence économies consommation trajet',
-    desc: "Mesure en temps réel les économies financières et environnementales réalisées en conduisant un véhicule électrique plutôt que thermique." },
+    mots: 'voiture auto électrique thermique essence économies consommation trajet gps compteur tableau de bord cadran co2 tarifs recharge',
+    desc: "Un tableau de bord à l'ancienne qui compte, euro après euro, ce qu'un trajet en électrique fait économiser face à une voiture thermique. Distance et vitesse viennent du GPS ; véhicules et tarifs se règlent. À consulter côté passager ou à l'arrêt." },
 
   { nom: 'Valise', url: 'https://piascwal.github.io/valise/',
     tags: ['outil'],
@@ -223,7 +223,7 @@ export const FICHES = {
   'Vroom': { couleur: '#fb923c' },
   'Vehicle Dashboard': { couleur: '#f59e6b' },
   'Simularium': { couleur: '#2dd4bf' },
-  'EV Saving': { couleur: '#4ade80' },
+  'EV Saving': { couleur: '#2fa57f' },
   'Valise': { couleur: '#f472a6' },
   'Carte au trésor': { couleur: '#e0a458' },
   'Boîte à rythme': { couleur: '#38bdf8' },

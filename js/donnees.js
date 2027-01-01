@@ -9,8 +9,8 @@ export const PROJETS = [
 
   { nom: 'Zikof', url: 'https://piascwal.github.io/zikof/',
     tags: ['musique', 'outil'],
-    mots: 'guitare accords gammes tablature métronome musicien',
-    desc: "Boîte à outils web mobile pour guitaristes : accords, gammes, tablature, rythmiques et métronome." },
+    mots: 'guitare ukulélé accords triades gammes jam rythmiques tablature accordeur métronome théorie ampli musicien',
+    desc: "Un ampli à lampes dans la poche pour apprendre la guitare et le ukulélé : gratte les cordes au doigt sur un manche en bois, trouve accords et gammes, puis lance un jam qui joue ta progression en boucle. Avec accordeur, métronome, tablature et théorie." },
 
   { nom: 'Neon Ascension', url: 'https://piascwal.github.io/Stacker/',
     tags: ['jeu'],
@@ -185,7 +185,7 @@ export const CATEGORIES = [
 /** Infos de la fiche : joueurs, commandes, appareils, couleur d'ambiance, logo du jeu.
     `cadre` : où regarder dans la séquence quand l'écran est étroit (0 % à gauche, 100 % à droite). */
 export const FICHES = {
-  'Zikof': { couleur: '#6ea8e6' },
+  'Zikof': { couleur: '#ff4b2e', logo: true },
   'Neon Ascension': {
     joueurs: '1 joueur',
     commandes: 'Clic ou tactile',
